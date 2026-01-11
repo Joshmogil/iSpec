@@ -1,0 +1,38 @@
+// iSpec: fitness system intent
+
+
+App FitnessCore:
+    Language Python:
+        version: 
+            3.12
+
+    Provider GCP
+    Provider OpenAI
+
+    Storage DocumentDb:
+        uses: GCP
+    
+    DataSource Ai:
+        uses: OpenAI
+
+    Model User:
+        uses: DocumentDb
+        has:
+            workoutPlan: WorkoutPlan                       // relation to Model WorkoutPlan
+            recovery: Number                 // Recovery level from 0.0 to 1.0
+            progress: Number                 // Progress level from 0.0 to 1.0
+            interests: List[String]          // List of user's fitness interests
+
+    Model WorkoutPlan:
+        uses: DocumentDb
+    
+    Function WorkoutOptimizer: 
+        takes: User
+        produces: WorkoutPlan
+        optimizes: 
+            User.recovery
+            User.progress
+
+App FitnessFrontend:
+    Language Swift 
+

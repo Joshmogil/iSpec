@@ -1,0 +1,48 @@
+{
+  "name": "ispec-language-support",
+  "displayName": "iSpec Language Support",
+  "description": "Language support for iSpec intent specification files",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onLanguage:ispec"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "ispec",
+        "aliases": ["iSpec", "ispec"],
+        "extensions": [".ispec"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "ispec",
+        "scopeName": "source.ispec",
+        "path": "./syntaxes/ispec.tmLanguage.json"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1",
+    "vscode-languageserver": "^9.0.1",
+    "vscode-languageserver-textdocument": "^1.0.11"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.0"
+  }
+}

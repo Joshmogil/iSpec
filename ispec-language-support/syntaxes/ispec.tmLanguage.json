@@ -1,0 +1,138 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "scopeName": "source.ispec",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#blockDeclaration" },
+    { "include": "#singleLineDeclaration" },
+    { "include": "#keyValuePair" },
+    { "include": "#fieldWithGenericType" },
+    { "include": "#fieldWithType" },
+    { "include": "#dottedReference" },
+    { "include": "#strings" },
+    { "include": "#numbers" },
+    { "include": "#predicates" },
+    { "include": "#builtinTypes" },
+    { "include": "#lowercaseIdentifiers" },
+    { "include": "#identifiers" }
+  ],
+  "repository": {
+
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.ispec",
+          "match": "//.*$"
+        }
+      ]
+    },
+
+    "blockDeclaration": {
+      "comment": "App Foo: / Model Bar: / Function Baz: / Storage X: / Language Z:",
+      "match": "^(\\s*)(App|Model|Function|Storage|Api|Language|Feature|Style|UserInterface|ProgramInterface|DataSource|Objective|Law)\\s+([A-Z][A-Za-z0-9_]*)\\s*(:)?",
+      "captures": {
+        "2": { "name": "keyword.declaration.ispec" },
+        "3": { "name": "entity.name.type.ispec" },
+        "4": { "name": "punctuation.separator.colon.ispec" }
+      }
+    },
+
+    "singleLineDeclaration": {
+      "comment": "Provider GCP (no colon, no body)",
+      "match": "^(\\s*)(Provider)\\s+([A-Z][A-Za-z0-9_]*)\\s*(//.*)?$",
+      "captures": {
+        "2": { "name": "keyword.declaration.ispec" },
+        "3": { "name": "entity.name.type.ispec" },
+        "4": { "name": "comment.line.double-slash.ispec" }
+      }
+    },
+
+    "keyValuePair": {
+      "comment": "uses: GCP / takes: User / has: / version: 3.12",
+      "match": "^(\\s*)(uses|from|takes|produces|optimizes|minimizes|has|belongs_to|importance|risk|frequency|tone|version)\\s*(:)\\s*([A-Za-z0-9_.]+)?\\s*(//.*)?$",
+      "captures": {
+        "2": { "name": "keyword.other.predicate.ispec" },
+        "3": { "name": "punctuation.separator.colon.ispec" },
+        "4": { "name": "variable.other.reference.ispec" },
+        "5": { "name": "comment.line.double-slash.ispec" }
+      }
+    },
+
+    "fieldWithGenericType": {
+      "comment": "interests: List[String]",
+      "match": "^(\\s*)([a-z][a-zA-Z0-9_]*)\\s*(:)\\s*([A-Z][A-Za-z0-9_]*)(\\[)([A-Z][A-Za-z0-9_]*)(\\])\\s*(//.*)?$",
+      "captures": {
+        "2": { "name": "variable.other.field.ispec" },
+        "3": { "name": "punctuation.separator.colon.ispec" },
+        "4": { "name": "support.type.generic.ispec" },
+        "5": { "name": "punctuation.bracket.open.ispec" },
+        "6": { "name": "support.type.ispec" },
+        "7": { "name": "punctuation.bracket.close.ispec" },
+        "8": { "name": "comment.line.double-slash.ispec" }
+      }
+    },
+
+    "fieldWithType": {
+      "comment": "recovery: Number / workoutPlan: WorkoutPlan",
+      "match": "^(\\s*)([a-z][a-zA-Z0-9_]*)\\s*(:)\\s*([A-Z][A-Za-z0-9_]*)\\s*(//.*)?$",
+      "captures": {
+        "2": { "name": "variable.other.field.ispec" },
+        "3": { "name": "punctuation.separator.colon.ispec" },
+        "4": { "name": "support.type.ispec" },
+        "5": { "name": "comment.line.double-slash.ispec" }
+      }
+    },
+
+    "dottedReference": {
+      "comment": "User.recovery (qualified field reference)",
+      "match": "\\b([A-Z][A-Za-z0-9_]*)(\\.)([a-z][a-zA-Z0-9_]*)\\b",
+      "captures": {
+        "1": { "name": "variable.other.object.ispec" },
+        "2": { "name": "punctuation.accessor.dot.ispec" },
+        "3": { "name": "variable.other.property.ispec" }
+      }
+    },
+
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.ispec",
+          "match": "\"[^\"]*\""
+        }
+      ]
+    },
+
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.ispec",
+          "match": "\\b[0-9]+(?:\\.[0-9]+)?\\b"
+        }
+      ]
+    },
+
+    "predicates": {
+      "comment": "Predicate verbs (lowercase)",
+      "match": "\\b(uses|from|takes|produces|optimizes|minimizes|has|belongs_to|importance|risk|frequency|tone|version)\\b",
+      "name": "keyword.other.predicate.ispec"
+    },
+
+    "builtinTypes": {
+      "comment": "Known primitive/builtin types (PascalCase)",
+      "match": "\\b(String|Number|Int|Boolean|DateTime|List|Map|Set)\\b",
+      "name": "support.type.builtin.ispec"
+    },
+
+    "lowercaseIdentifiers": {
+      "comment": "Fallback for lowercase identifiers (fields/attributes)",
+      "match": "\\b[a-z][a-zA-Z0-9_]*\\b",
+      "name": "variable.other.field.ispec"
+    },
+
+    "identifiers": {
+      "comment": "Fallback for PascalCase identifiers (types/entities)",
+      "match": "\\b[A-Z][A-Za-z0-9_]*\\b",
+      "name": "variable.other.ispec"
+    }
+  }
+}
